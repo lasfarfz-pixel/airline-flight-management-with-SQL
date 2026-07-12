@@ -88,6 +88,8 @@ CREATE TABLE bookings (
 );
 
 
+---
+
 ### 3. Dataset Baseline Ingestion (DML)
 * Built a mock operational dataset to evaluate edge cases, check validation traps, and test business logic[cite: 1].
 * Seeded records capturing global structural metrics across 4 distinct airports, 2 high-capacity commercial aircraft setups, 3 operational flight vectors, 5 individual passenger profiles, and 6 active ticket reservations[cite: 1].
