@@ -1,20 +1,23 @@
 
 # Airline Flight Management Database
 
-## Project Description
+A relational database system built with **SQLite** to manage airline operations, including airports, aircraft, flights, passengers, and bookings. The project demonstrates database design principles, normalization, SQL querying, and business rule implementation through a realistic airline reservation scenario.
 
-This project delivers a relational database system designed to manage core airline operations including airport management, aircraft inventory, flight scheduling, passenger records, and ticket bookings.
+---
 
-The system was designed with a strong focus on **data integrity**, **business rule enforcement**, and **operational reporting** through the use of relational constraints, foreign keys, validation checks, and analytical SQL queries.
+## Project Overview
 
-Key business rules implemented include:
+This project models the core operations of an airline reservation system by designing a normalized relational database that supports:
 
-* Preventing invalid flight schedules using chronological validation (`arrives_at > departs_at`)
-* Preventing duplicate seat assignments using a composite uniqueness constraint (`UNIQUE(flight_id, seat_no)`)
-* Enforcing referential integrity across all operational entities using foreign keys
-* Automatically tracking booking creation timestamps
+* Airport management
+* Aircraft inventory
+* Flight scheduling
+* Passenger records
+* Seat reservations
+* Revenue tracking
+* Capacity monitoring
 
-The database architecture is implemented using **SQLite** and follows relational database design best practices.
+The database emphasizes **data integrity**, **referential consistency**, and **business rule enforcement** through primary keys, foreign keys, validation constraints, and SQL queries.
 
 ---
 
@@ -23,156 +26,182 @@ The database architecture is implemented using **SQLite** and follows relational
 * SQLite
 * SQL (DDL & DML)
 * DB Browser for SQLite
-* Entity Relationship Modeling (ERD)
-* Relational Database Design
+* Entity Relationship (ER) Modeling
 
 ---
 
-## Database Architecture
+## Database Schema
 
-The database consists of five core entities:
+The database contains five interconnected tables:
 
-* **Airports** — Stores airport metadata and IATA codes.
-* **Aircraft** — Maintains fleet inventory and seating capacities.
-* **Flights** — Manages routes, schedules, and pricing information.
-* **Passengers** — Stores customer information and identification details.
-* **Bookings** — Handles reservations, seat assignments, and ticket purchases.
+| Table          | Description                                  |
+| -------------- | -------------------------------------------- |
+| **airports**   | Stores airport information and IATA codes    |
+| **aircraft**   | Stores aircraft details and seating capacity |
+| **flights**    | Stores flight schedules, routes, and pricing |
+| **passengers** | Stores passenger information                 |
+| **bookings**   | Records reservations and seat assignments    |
 
-### Entity Relationships
+### Relationships
 
-| Relationship                     | Cardinality |
-| -------------------------------- | ----------- |
-| Airports → Flights (Origin)      | One-to-Many |
-| Airports → Flights (Destination) | One-to-Many |
-| Aircraft → Flights               | One-to-Many |
-| Flights → Bookings               | One-to-Many |
-| Passengers → Bookings            | One-to-Many |
+* One Airport → Many Flights (Origin)
+* One Airport → Many Flights (Destination)
+* One Aircraft → Many Flights
+* One Flight → Many Bookings
+* One Passenger → Many Bookings
 
-The `bookings` table acts as a junction table that resolves the many-to-many relationship between passengers and flights.
-
+The **bookings** table serves as a junction table connecting passengers and flights.
 ![ER Diagram](images/er_diagram.png)
 
 ---
 
-## Database Features
+## Database Constraints
 
-### Data Integrity Constraints
+To ensure data quality and consistency, the schema implements:
 
-* Unique airport IATA codes
-* Unique aircraft registration numbers
-* Unique passenger passport numbers
-* Unique seat assignments per flight
-* Automatic booking timestamps
-* Default travel class assignment
-* Flight schedule validation checks
+* Primary Keys
+* Foreign Keys
+* UNIQUE constraints
+* CHECK constraints
+* DEFAULT values
 
-### Business Rules Implemented
+Business rules enforced include:
 
-* Flights cannot arrive before departure time.
-* Two passengers cannot occupy the same seat on the same flight.
-* Every booking must belong to an existing passenger and an existing flight.
-* Every flight must be linked to valid airports and an assigned aircraft.
+* Flight arrival time must be later than departure time.
+* Airport IATA codes must be unique.
+* Aircraft tail numbers must be unique.
+* Passenger passport numbers must be unique.
+* Flight numbers must be unique.
+* A seat cannot be assigned to more than one passenger on the same flight.
+* Booking timestamps are generated automatically.
 
 ---
 
 ## Sample Dataset
 
-To validate business rules and query performance, the database was populated with:
+The database was populated with realistic airline data for testing and analysis.
 
-* **4 Airports**
-* **2 Aircraft Types**
-* **3 Operational Flights**
-* **5 Passenger Profiles**
-* **6 Active Bookings**
-
-This dataset was used to test relational integrity, booking workflows, and analytical reporting queries.
+| Data       | Records |
+| ---------- | ------- |
+| Airports   | 4       |
+| Aircraft   | 2       |
+| Flights    | 3       |
+| Passengers | 5       |
+| Bookings   | 6       |
 
 ---
 
-## Analytical Queries Implemented
+## SQL Operations Performed
 
-### Seat Change Requests
+### Create Database Schema (DDL)
 
-Updated passenger seat assignments while maintaining seat uniqueness constraints.
+Designed and implemented a normalized relational schema with integrity constraints and foreign key relationships.
 
-### Flight Manifest Generation
+### Populate Database (DML)
 
-Generated passenger manifests containing passenger names and seat allocations for individual flights.
+Inserted sample operational data representing airports, aircraft, scheduled flights, passengers, and bookings.
 
-### Revenue Reporting
+### Update Operations
 
-Calculated total revenue generated per flight using aggregation queries.
+* Updated passenger seat assignments while maintaining seat uniqueness.
 
-### Capacity Monitoring
+### Reporting Queries
 
-Identified flights operating at full seating capacity by comparing booking counts against aircraft seating limits.
+Developed SQL queries to generate:
 
-### Booking Cancellation Workflow
+* Flight passenger manifests
+* Passenger seat assignments
+* Revenue generated per flight
+* Aircraft occupancy reports
+* Available seats after booking cancellations
 
-Processed booking deletions and dynamically recalculated seat availability.
+### Delete Operations
+
+Simulated booking cancellations and verified seat availability updates.
+
+---
+
+## Example Business Questions Answered
+
+* Which passengers are booked on a particular flight?
+* How much revenue has each flight generated?
+* Which aircraft are fully booked?
+* How many seats remain available on each flight?
+* How are seat assignments updated after booking changes?
+* How does cancelling a booking affect flight occupancy?
 
 ---
 
 ## Results
 
-### Successful Schema Deployment
+The project successfully demonstrates the implementation of a production-style relational database with enforced business rules and analytical reporting.
 
-The complete database schema was implemented successfully in SQLite with all foreign keys, constraints, and validation rules functioning as expected.
+### Key Achievements
 
-### Data Integrity Validation
-
-All business constraints performed correctly during testing:
-
-* Invalid flight schedules were rejected.
-* Duplicate seat assignments were prevented.
-* Foreign key violations were blocked automatically.
-* Unique passenger and aircraft identifiers were enforced.
-
-### Flight Manifest Reporting
-
-Successfully generated flight manifests containing passenger names and assigned seat numbers for operational flights.
-
-### Revenue Analytics
-
-Implemented revenue aggregation queries capable of calculating total ticket sales for each flight route.
-
-### Capacity Analysis
-
-Developed occupancy monitoring queries to compare active bookings against aircraft capacity.
-
-Testing confirmed that no flights in the sample dataset exceeded seating capacity, validating the effectiveness of booking constraints.
-
-### Dynamic Booking Management
-
-Successfully processed booking modifications and cancellations while maintaining accurate seat availability records.
+* Designed a normalized relational database consisting of **5 interconnected tables**.
+* Successfully implemented **primary keys, foreign keys, UNIQUE constraints, CHECK constraints, and DEFAULT values**.
+* Enforced referential integrity across all airline entities.
+* Prevented duplicate seat assignments using a composite unique constraint (`UNIQUE(flight_id, seat_no)`).
+* Validated flight schedules by ensuring arrival times occur after departure times.
+* Populated the database with realistic operational data for testing.
+* Updated booking records while preserving database consistency.
+* Generated passenger manifests using multi-table JOIN operations.
+* Calculated total revenue per flight using aggregate SQL functions.
+* Compared aircraft seating capacity against active bookings to identify fully booked flights.
+* Simulated booking cancellations and dynamically recalculated seat availability.
+* Verified that all SQL statements executed successfully within SQLite without violating integrity constraints.
 
 ---
 
-## Skills Demonstrated
+## SQL Concepts Demonstrated
 
+* CREATE TABLE
+* INSERT
+* UPDATE
+* DELETE
+* INNER JOIN
+* LEFT JOIN
+* GROUP BY
+* Aggregate Functions (`SUM`, `COUNT`)
+* PRIMARY KEY
+* FOREIGN KEY
+* UNIQUE Constraints
+* CHECK Constraints
+* DEFAULT Values
+* Referential Integrity
 * Relational Database Design
-* Entity Relationship Modeling
 * Database Normalization
-* SQL Query Development
-* Foreign Key Management
-* Constraint Implementation
-* Data Validation
-* Aggregation Queries
-* Business Intelligence Reporting
-* Transactional Data Modeling
 
 ---
 
-## Future Improvements
+## Repository Structure
 
-Potential extensions for future development include:
+```text
+Airline-Flight-Management-Database/
+│
+├── schema.sql                # Database schema and table creation            
+├── analytical_queries.sql    # SQL queries and reports
+├── images/
+│   └── er_diagram.png
+├── README.md
+```
 
-* Dynamic ticket pricing models
-* Customer loyalty programs
-* Multi-city itinerary support
+---
+
+## Future Enhancements
+
+Possible future improvements include:
+
+* Passenger loyalty program
+* Dynamic ticket pricing
 * Flight delay tracking
-* Aircraft maintenance scheduling
-* Real-time booking APIs
+* Aircraft maintenance records
+* Multi-leg flight itineraries
+* User authentication
+* REST API integration
+* Interactive Power BI or Tableau dashboard
 * Predictive demand forecasting using machine learning
 
 ---
+
+
