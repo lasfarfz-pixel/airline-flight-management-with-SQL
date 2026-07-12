@@ -87,9 +87,7 @@ CREATE TABLE bookings (
     UNIQUE(flight_id, seat_no)
 );
 
-
-
-```sql
+---
 
 ### 3. Dataset Baseline Ingestion (DML)
 * Built a mock operational dataset to evaluate edge cases, check validation traps, and test business logic[cite: 1].
